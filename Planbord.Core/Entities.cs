@@ -20,6 +20,10 @@ public class AppUser : IdentityUser
 public class Medewerker
 {
     public int Id { get; set; }
+     // TrustTrack Props
+    [MaxLength(64)] public string? FmsDriverId { get; set; }   
+    [MaxLength(64)] public string? FmsObjectId { get; set; } 
+    // --------------
     [Required, MaxLength(100)] public string Naam { get; set; } = "";
     [MaxLength(30)] public string? Telefoon { get; set; }
     public bool Actief { get; set; } = true;
@@ -30,6 +34,11 @@ public class Medewerker
 public class Project
 {
     public int Id { get; set; }
+    // TrustTrack Props
+    public double? Latitude { get; set; }
+    public double? Longitude { get; set; }
+    [MaxLength(64)] public string? FmsGeozoneId { get; set; }  
+    // --------------
     [Required, MaxLength(150)] public string Naam { get; set; } = "";
     [MaxLength(250)] public string? Adres { get; set; }
     public bool Gearchiveerd { get; set; }
@@ -98,6 +107,11 @@ public enum RegelStatus { GEWERKT, NIET_GEWEEST, GEANNULEERD }
 public class Dagrapport
 {
     public int Id { get; set; }
+    // Trustrack Props
+    public int? MatchScore { get; set; }
+    [MaxLength(256)] public string? GecontroleerdDoor { get; set; }
+    [MaxLength(500)] public string? CorrectieReden { get; set; }
+    // -----------------
     public int MedewerkerId { get; set; }
     public Medewerker Medewerker { get; set; } = null!;
     public DateOnly Datum { get; set; }
