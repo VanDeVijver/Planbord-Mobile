@@ -1,0 +1,26 @@
+{
+  "common": {
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "retry": "Try again",
+    "loading": "Loading…",
+    "search": "Search",
+    "today": "Today",
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
+    "hoursMinutes": "{{hours}} h {{minutes}}",
+    "minutes": "{{count}} min"
+  },
+  "errors": {
+    "network": "No connection to the server. Check your internet and try again.",
+    "waking": "The server is waking up. This can take up to a minute…",
+    "timeout": "The server is not responding. Try again later.",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "forbidden": "You don't have access to this feature.",
+    "notFound": "This item does not exist (anymore).",
+    "trustTrack": "TrustTrack is unreachable: {{detail}}",
+    "unknown": "Something went wrong. Try again."
+  }
+}

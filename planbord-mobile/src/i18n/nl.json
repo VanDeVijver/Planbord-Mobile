@@ -1,0 +1,26 @@
+{
+  "common": {
+    "back": "Terug",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "confirm": "Bevestigen",
+    "retry": "Opnieuw proberen",
+    "loading": "Laden…",
+    "search": "Zoeken",
+    "today": "Vandaag",
+    "previousDay": "Vorige dag",
+    "nextDay": "Volgende dag",
+    "hoursMinutes": "{{hours}} u {{minutes}}",
+    "minutes": "{{count}} min"
+  },
+  "errors": {
+    "network": "Geen verbinding met de server. Controleer je internet en probeer opnieuw.",
+    "waking": "De server wordt wakker gemaakt. Dit kan tot een minuut duren…",
+    "timeout": "De server antwoordt niet. Probeer het later opnieuw.",
+    "sessionExpired": "Je sessie is verlopen. Meld je opnieuw aan.",
+    "forbidden": "Je hebt geen toegang tot deze functie.",
+    "notFound": "Dit item bestaat niet (meer).",
+    "trustTrack": "TrustTrack is niet bereikbaar: {{detail}}",
+    "unknown": "Er ging iets mis. Probeer opnieuw."
+  }
+}
