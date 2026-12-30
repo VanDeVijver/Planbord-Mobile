@@ -9,13 +9,32 @@ public class FmsException(int status, string message) : Exception(message)
     public static async Task<FmsException> FromAsync(HttpResponseMessage res, CancellationToken ct)
     {
         var status = (int)res.StatusCode;
-        var isJson = res.Content.Headers.ContentType?.MediaType == "application/json";
+        var mediaType = res.Content.Headers.ContentType?.MediaType;
 
-        // TODO 1: HTML + 403  → "Deze functie zit niet in het TrustTrack-abonnement."
-        // TODO 2: JSON        → read { message } with ReadFromJsonAsync<FmsFout>(ct) and use it when present
-        // TODO 3: otherwise   → $"TrustTrack antwoordde met {status}."
-        // NEVER put res.RequestMessage.RequestUri in the message: it contains the api_key.
-        throw new NotImplementedException();
+        if (mediaType == "text/html")
+        {
+            return status == 403
+                ? new FmsException(status, "Deze functie zit niet in het TrustTrack-abonnement.")
+                : new FmsException(status, $"TrustTrack antwoordde met {status}.");
+        }
+
+
+        if (mediaType == "application/json")
+        {
+            try
+            {
+                var fout = await res.Content.ReadFromJsonAsync<FmsFout>(FmsJson.Options, ct);
+                if (!string.IsNullOrWhiteSpace(fout?.Message))
+                    return new FmsException(status, $"TrustTrack: {fout.Message}");
+            }
+            catch (System.Text.Json.JsonException)
+            {
+
+            }
+        }
+
+
+        return new FmsException(status, $"TrustTrack antwoordde met {status}.");
     }
 
     private record FmsFout(string? Message);
