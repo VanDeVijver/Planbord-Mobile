@@ -7,3 +7,6 @@ GET {{api}}/api/ping
 
 ###
 GET {{api}}/api/bestaatniet
+
+###
+GET {{api}}/api/fms/vehicles
