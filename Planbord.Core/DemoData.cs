@@ -5,7 +5,7 @@ namespace Planbord.Core;
 public static class DemoData
 {
     const int Dagminuten = 456; // 38-hour week = 7:36 a day (07:00–15:06, 30 min break)
-    static readonly DateOnly HistoriekVanaf = new(2025, 1, 1);
+
 
     static readonly string[] Omschrijvingen =
     [
@@ -53,9 +53,8 @@ public static class DemoData
             ("Kantoortoren Mechelen-Noord", "Nekkerspoel 2, Mechelen", 540, 0)]),
     ];
 
-    /// Destructive: wipes all planning data (not user accounts) and seeds project leaders with their
-    /// projects, crews, holidays, a planned current week and closed reports for every workday since 2025.
-    public static async Task Reset(PlanbordDb db, DateOnly vandaag)
+
+     public static async Task Reset(PlanbordDb db, DateOnly vandaag)
     {
         await using var tx = await db.Database.BeginTransactionAsync();
         await db.DagrapportRegels.ExecuteDeleteAsync();
@@ -71,6 +70,11 @@ public static class DemoData
         // 0 Jan, 1 Sofie, 2 Tom, 3 Lotte, 4 Kevin (project leaders), 5 Ines
         var mensen = new[] { "Jan Peeters", "Sofie Janssens", "Tom Maes", "Lotte Claes", "Kevin Wouters", "Ines Goossens" }
             .Select((n, i) => new Medewerker { Naam = n, IsProjectleider = i < 5 }).ToList();
+
+        // Link to the TrustTrack fixtures (drivers.json and objects.json)
+        string[] fmsNamen = ["jan", "sofie", "tom", "lotte", "kevin", "ines"];
+        for (var i = 0; i < mensen.Count; i++) mensen[i].FmsDriverId = $"demo-driver-{fmsNamen[i]}";
+        mensen[0].FmsObjectId = "demo-van-1"; // Jan's own van; Sofie drives the shared demo-van-2
 
         // Crew = the leader plus two colleagues, so everyone works on two or three chains.
         var ploegen = new Dictionary<Project, int[]>();
@@ -89,28 +93,40 @@ public static class DemoData
         Project Werf(string naam) => werven.Single(p => p.Naam == naam);
         Werf("Onderhoud School Ter Beke").Taken = [new() { Omschrijving = "Stelling afbreken" }, new() { Omschrijving = "Kabelgoten plaatsen" }];
         Werf("Nieuwbouw De Linde").Taken = [new() { Omschrijving = "Verdeelbord aansluiten" }];
+
+        // Coordinates for the sites in trips.json (the check screen matches stops within 150 m)
+        Werf("Ziekenhuis Campus Noord").Latitude = 51.2490;
+        Werf("Ziekenhuis Campus Noord").Longitude = 4.4300;
+        Werf("Schoolcampus West").Latitude = 51.0280;
+        Werf("Schoolcampus West").Longitude = 4.4530;
+
+        // The company's own workshop: no dates, so it never shows on the yearly calendar
+        var werkplaats = new Project
+        {
+            Naam = "Werkplaats", Adres = "Industrieweg 1, Mechelen", Projectleider = mensen[0],
+            Latitude = 51.0405, Longitude = 4.4620, FmsGeozoneId = "demo-geozone-werkplaats",
+        };
+
         db.AddRange(mensen);
         db.AddRange(werven);
+        db.Add(werkplaats);
         await db.SaveChangesAsync();
 
-        // Holidays per employee: two summer weeks (staggered) and the Christmas week, also future ones for the forecast.
-        var verlof = new List<Afwezigheid>();
-        for (var i = 0; i < mensen.Count; i++)
-        {
-            foreach (var jaar in new[] { 2025, 2026, 2027 })
-            {
-                var zomer = PlanningRegels.Maandag(new DateOnly(jaar, 7, 7).AddDays(7 * i));
-                verlof.Add(new Afwezigheid { MedewerkerId = mensen[i].Id, Van = zomer, Tot = zomer.AddDays(11), Reden = "Zomerverlof" });
-            }
-            foreach (var jaar in new[] { 2025, 2026 })
-            {
-                var kerst = PlanningRegels.Maandag(new DateOnly(jaar, 12, 28));
-                verlof.Add(new Afwezigheid { MedewerkerId = mensen[i].Id, Van = kerst, Tot = kerst.AddDays(4), Reden = "Kerstverlof" });
-            }
-        }
-        db.Afwezigheden.AddRange(verlof);
-
         var maandag = PlanningRegels.Maandag(vandaag);
+        var historiekVanaf = maandag.AddDays(-28); // four weeks of history is enough for the demo
+
+        // Jan's check day: the last workday before today. It gets its own report at the end.
+        var controleDag = vandaag.AddDays(-1);
+        while (controleDag.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday) controleDag = controleDag.AddDays(-1);
+
+        // One sick employee this week, to show absences
+        var verlof = new List<Afwezigheid>
+        {
+            new() { MedewerkerId = mensen[2].Id, Van = vandaag, Tot = vandaag.AddDays(1), Reden = "Ziek" },
+        };
+        db.Afwezigheden.AddRange(verlof);
+        bool Afwezig(int i, DateOnly d) => verlof.Any(a => a.MedewerkerId == mensen[i].Id && a.Van <= d && a.Tot >= d);
+
         var t = DateTime.UtcNow;
         var rnd = new Random(42);
         // Each day goes to the least-used running project of the employee's crews (or any running one).
@@ -129,13 +145,14 @@ public static class DemoData
             return p;
         }
 
-        // History: every workday up to last week, 7:36 a day, closed (older) or submitted (last week) reports.
-        for (var d = HistoriekVanaf; d < maandag; d = d.AddDays(1))
+        // History: every workday of the last four weeks, 7:36 a day, closed (older) or submitted (last week).
+        for (var d = historiekVanaf; d < maandag; d = d.AddDays(1))
         {
             if (d.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday) continue;
             for (var i = 0; i < mensen.Count; i++)
             {
-                if (verlof.Any(a => a.MedewerkerId == mensen[i].Id && a.Van <= d && a.Tot >= d)) continue;
+                if (i == 0 && d == controleDag) continue; // Jan's check day is seeded separately
+                if (Afwezig(i, d)) continue;
                 var kandidaten = Kandidaten(i, d);
                 if (kandidaten.Count == 0) continue;
                 var hoofd = Kies(i, kandidaten);
@@ -164,21 +181,40 @@ public static class DemoData
         // Current week: planned on the crews' running projects, no reports yet.
         Project? janWoensdag = null;
         for (var d = maandag; d < maandag.AddDays(5); d = d.AddDays(1))
+        {
             for (var i = 0; i < mensen.Count; i++)
             {
+                if (i == 0 && d == controleDag) continue;
+                if (Afwezig(i, d)) continue;
                 var p = Kies(i, Kandidaten(i, d));
                 if (i == 0 && d == maandag.AddDays(2)) janWoensdag = p;
                 db.Planningen.Add(new Planning { MedewerkerId = mensen[i].Id, ProjectId = p.Id, Datum = d, ToegewezenOp = t });
             }
-        // One unapproved intervention to show the conflict flow: Jan helps on a second site on Wednesday.
-        var hulp = Lopend(maandag.AddDays(2)).First(p => p != janWoensdag);
-        db.Planningen.Add(new Planning { MedewerkerId = mensen[0].Id, ProjectId = hulp.Id, Datum = maandag.AddDays(2), ToegewezenOp = t.AddMinutes(1), IsInterventie = true });
+        }
+
+        // One unapproved intervention to show the conflict flow (skipped when Wednesday is the check day).
+        if (janWoensdag is not null)
+        {
+            var hulp = Lopend(maandag.AddDays(2)).First(p => p != janWoensdag);
+            db.Planningen.Add(new Planning { MedewerkerId = mensen[0].Id, ProjectId = hulp.Id, Datum = maandag.AddDays(2), ToegewezenOp = t.AddMinutes(1), IsInterventie = true });
+        }
         db.Afwezigheden.Add(new Afwezigheid { MedewerkerId = mensen[5].Id, Van = maandag.AddDays(7), Tot = maandag.AddDays(8), Reden = "Verlof" });
-        // Past its end date but still planned next week: the forecast keeps its load and flags it.
-        db.Planningen.Add(new Planning { MedewerkerId = mensen[4].Id, ProjectId = Werf("Herstelling Stationsplein").Id, Datum = maandag.AddDays(8), ToegewezenOp = t });
-        // Assigned but not started yet: counts in the forecast, not shown as a dashboard card.
-        var toekomst = Werf("Appartementen Noord");
-        db.Planningen.Add(new Planning { MedewerkerId = mensen[0].Id, ProjectId = toekomst.Id, Datum = PlanningRegels.Maandag(toekomst.Startdatum!.Value).AddDays(7), ToegewezenOp = t });
+
+        // Jan's check day, matching trips.json:
+        // site 5 u 15 reported (TrustTrack 5 u 20 → OK), Werkplaats 3 u 15 reported (TrustTrack 2 u 43 → 32 min off).
+        var ziekenhuis = Werf("Ziekenhuis Campus Noord");
+        db.Planningen.Add(new Planning { MedewerkerId = mensen[0].Id, ProjectId = ziekenhuis.Id, Datum = controleDag, ToegewezenOp = t });
+        db.Planningen.Add(new Planning { MedewerkerId = mensen[0].Id, ProjectId = werkplaats.Id, Datum = controleDag, ToegewezenOp = t.AddMinutes(1), IsInterventie = true, Goedgekeurd = true });
+        db.Dagrapporten.Add(new Dagrapport
+        {
+            MedewerkerId = mensen[0].Id, Datum = controleDag, Status = RapportStatus.Ingediend,
+            Start = new TimeOnly(7, 0), Einde = new TimeOnly(16, 0), PauzeMinuten = 30, IngediendOp = t,
+            Regels =
+            [
+                new() { ProjectId = ziekenhuis.Id, Status = RegelStatus.GEWERKT, Omschrijving = "Kabels getrokken", Minuten = 315 },
+                new() { ProjectId = werkplaats.Id, Status = RegelStatus.GEWERKT, Omschrijving = "Materiaal klaargezet en opgeruimd", Minuten = 195 },
+            ],
+        });
 
         await db.SaveChangesAsync();
         await tx.CommitAsync();

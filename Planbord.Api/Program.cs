@@ -64,13 +64,31 @@ await using (var scope = app.Services.CreateAsyncScope())
     foreach (var rol in Rollen.Alle)
         if (!await rollen.RoleExistsAsync(rol)) await rollen.CreateAsync(new IdentityRole(rol));
 
-    // TODO: copy the admin block (Admin:Email / Admin:Password → role Eigenaar) from Planbord.Web/Program.cs
-
-    if (app.Environment.IsDevelopment() && !await db.Medewerkers.AnyAsync())
+    // Owner account from configuration (Admin:Email / Admin:Password)
+    var email = app.Configuration["Admin:Email"];
+    var wachtwoord = app.Configuration["Admin:Password"];
+    var users = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
+    if (!string.IsNullOrWhiteSpace(email) && !string.IsNullOrWhiteSpace(wachtwoord) && await users.FindByEmailAsync(email) is null)
     {
-        var brussel = TimeZoneInfo.FindSystemTimeZoneById("Europe/Brussels");
-        var vandaag = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(DateTime.UtcNow, brussel));
-        await DemoData.Reset(db, vandaag);
+        var admin = new AppUser { UserName = email, Email = email, EmailConfirmed = true };
+        var res = await users.CreateAsync(admin, wachtwoord);
+        if (!res.Succeeded) throw new InvalidOperationException("Admin aanmaken mislukt: " + string.Join("; ", res.Errors.Select(e => e.Description)));
+        await users.AddToRoleAsync(admin, Rollen.Eigenaar);
+    }
+
+    // Demo data and test accounts: also on Render (Production), switched on with Seed:Demo
+    if (app.Configuration.GetValue<bool>("Seed:Demo"))
+    {
+        if (!await db.Medewerkers.AnyAsync())
+        {
+            var brussel = TimeZoneInfo.FindSystemTimeZoneById("Europe/Brussels");
+            var vandaag = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(DateTime.UtcNow, brussel));
+            await DemoData.Reset(db, vandaag);
+        }
+
+        var demoWachtwoord = app.Configuration["Seed:Password"]
+            ?? throw new InvalidOperationException("Seed:Password ontbreekt (user secrets of omgevingsvariabele).");
+        await Planbord.Api.DemoAccounts.SeedAsync(users, db, demoWachtwoord);
     }
 }
 

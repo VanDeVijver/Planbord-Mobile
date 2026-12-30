@@ -20,15 +20,15 @@
       },
       "trip_end": {
         "datetime": "2026-12-18T06:04:00Z",
-        "latitude": 51.0254,
-        "longitude": 4.4789,
+        "latitude": 51.249,
+        "longitude": 4.43,
         "address": {
           "country": "Belgium",
           "country_code": "BE",
-          "locality": "Mechelen",
-          "street": "Bruul",
-          "house_number": "18",
-          "zip": "2800"
+          "locality": "Antwerpen",
+          "street": "Noordring",
+          "house_number": "100",
+          "zip": "2000"
         }
       },
       "driver_ids": ["demo-driver-jan"]
@@ -40,28 +40,28 @@
       "mileage": 2900,
       "trip_start": {
         "datetime": "2026-12-18T11:24:00Z",
-        "latitude": 51.0255,
-        "longitude": 4.4791,
+        "latitude": 51.249,
+        "longitude": 4.4302,
         "address": {
           "country": "Belgium",
           "country_code": "BE",
-          "locality": "Mechelen",
-          "street": "Bruul",
-          "house_number": "18",
-          "zip": "2800"
+          "locality": "Antwerpen",
+          "street": "Noordring",
+          "house_number": "100",
+          "zip": "2000"
         }
       },
       "trip_end": {
         "datetime": "2026-12-18T11:36:00Z",
-        "latitude": 51.019,
-        "longitude": 4.488,
+        "latitude": 51.24,
+        "longitude": 4.433,
         "address": {
           "country": "Belgium",
           "country_code": "BE",
-          "locality": "Mechelen",
-          "street": "Hanswijkstraat",
+          "locality": "Antwerpen",
+          "street": "Groenendaallaan",
           "house_number": null,
-          "zip": "2800"
+          "zip": "2030"
         }
       },
       "driver_ids": ["demo-driver-jan"]
@@ -69,19 +69,19 @@
     {
       "object_id": "demo-van-1",
       "trip_type": "NONE",
-      "trip_duration": 780,
-      "mileage": 4100,
+      "trip_duration": 1500,
+      "mileage": 26000,
       "trip_start": {
-        "datetime": "2026-12-18T12:02:00Z",
-        "latitude": 51.019,
-        "longitude": 4.488,
+        "datetime": "2026-12-18T11:50:00Z",
+        "latitude": 51.24,
+        "longitude": 4.433,
         "address": {
           "country": "Belgium",
           "country_code": "BE",
-          "locality": "Mechelen",
-          "street": "Hanswijkstraat",
+          "locality": "Antwerpen",
+          "street": "Groenendaallaan",
           "house_number": null,
-          "zip": "2800"
+          "zip": "2030"
         }
       },
       "trip_end": {
