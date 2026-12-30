@@ -1,0 +1,30 @@
+[
+  {
+    "id": "demo-van-1",
+    "name": "Bestelwagen Jan",
+    "imei": 350000000000001,
+    "vehicle_params": {
+      "vin": null,
+      "make": null,
+      "model": null,
+      "plate_number": "1-DEM-001",
+      "average_fuel_consumption": 8.5,
+      "fuel_tank_capacity": null,
+      "fuel_type": "DIESEL"
+    }
+  },
+  {
+    "id": "demo-van-2",
+    "name": "Bestelwagen ploeg",
+    "imei": 350000000000002,
+    "vehicle_params": {
+      "vin": null,
+      "make": null,
+      "model": null,
+      "plate_number": "1-DEM-002",
+      "average_fuel_consumption": 9.1,
+      "fuel_tank_capacity": null,
+      "fuel_type": "DIESEL"
+    }
+  }
+]

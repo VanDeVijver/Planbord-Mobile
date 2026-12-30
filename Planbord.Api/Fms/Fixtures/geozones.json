@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "demo-geozone-werkplaats",
+      "name": "Werkplaats",
+      "notes": "Demo",
+      "type": "POINT",
+      "circle": {
+        "latitude": 51.0405,
+        "longitude": 4.462,
+        "radius": 50
+      }
+    }
+  ],
+  "continuation_token": null
+}

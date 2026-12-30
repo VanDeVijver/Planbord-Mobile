@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.WebUtilities;
 using Planbord.Core;
+using Planbord.Api.Fms;
 
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("nl-BE");
 
@@ -27,7 +28,18 @@ builder.Services.AddIdentityCore<AppUser>(o =>
     .AddEntityFrameworkStores<PlanbordDb>();
 
 builder.Services.AddScoped<PlanbordService>();
-builder.Services.AddHealthChecks();
+
+builder.Services.Configure<FmsOptions>(builder.Configuration.GetSection("Fms"));
+if (builder.Configuration["Fms:Mode"] == "live")
+    builder.Services.AddHttpClient<IFmsClient, FmsClient>(c =>   {
+        c.BaseAddress = new Uri("https://api.fm-track.com/");
+        c.Timeout = TimeSpan.FromSeconds(20);
+    });
+else
+    builder.Services.AddSingleton<IFmsClient, DemoFmsClient>();
+
+
+    builder.Services.AddHealthChecks();
 
 // The web version of the Expo app runs on another origin (localhost:8081), so the API must allow it.
 var origins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? ["http://localhost:8081"];
@@ -68,6 +80,14 @@ app.UseForwardedHeaders();
 app.UseExceptionHandler(fout => fout.Run(async ctx =>
 {
     var ex = ctx.Features.Get<IExceptionHandlerFeature>()?.Error;
+
+if (ex is FmsException fms)                   
+    {
+        ctx.Response.StatusCode = StatusCodes.Status502BadGateway;
+        await ctx.Response.WriteAsJsonAsync(new ApiFout(502, fms.Message, new { code = "trustTrack" }));
+        return;                                   
+    }
+
     app.Logger.LogError(ex, "Onverwachte fout");
     ctx.Response.StatusCode = StatusCodes.Status500InternalServerError;
     await ctx.Response.WriteAsJsonAsync(new ApiFout(500, "Er ging iets mis op de server."));
@@ -81,9 +101,10 @@ app.UseStatusCodePages(async ctx =>
 app.UseCors();
 
 app.MapHealthChecks("/healthz");
-app.MapGet("/api/ping", () => new { ok = true, tijd = DateTime.UtcNow });   // test endpoint, remove later
+//test endpoints
+app.MapGet("/api/ping", () => new { ok = true, tijd = DateTime.UtcNow });
+app.MapGet("/api/fms/vehicles", (IFmsClient fms, CancellationToken ct) => fms.GetVehiclesAsync(ct));
 
 app.Run();
 
-/// The error shape the app relies on (see the API contract in the plan).
 public record ApiFout(int Status, string Error, object? Details = null);

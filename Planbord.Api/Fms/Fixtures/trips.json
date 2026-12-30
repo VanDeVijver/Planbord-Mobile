@@ -1,0 +1,170 @@
+{
+  "trips": [
+    {
+      "object_id": "demo-van-1",
+      "trip_type": "NONE",
+      "trip_duration": 1560,
+      "mileage": 18400,
+      "trip_start": {
+        "datetime": "2026-12-18T05:38:00Z",
+        "latitude": 51.1312,
+        "longitude": 4.5701,
+        "address": {
+          "country": "Belgium",
+          "country_code": "BE",
+          "locality": "Lier",
+          "street": "Dorpsstraat",
+          "house_number": null,
+          "zip": "2500"
+        }
+      },
+      "trip_end": {
+        "datetime": "2026-12-18T06:04:00Z",
+        "latitude": 51.0254,
+        "longitude": 4.4789,
+        "address": {
+          "country": "Belgium",
+          "country_code": "BE",
+          "locality": "Mechelen",
+          "street": "Bruul",
+          "house_number": "18",
+          "zip": "2800"
+        }
+      },
+      "driver_ids": ["demo-driver-jan"]
+    },
+    {
+      "object_id": "demo-van-1",
+      "trip_type": "NONE",
+      "trip_duration": 720,
+      "mileage": 2900,
+      "trip_start": {
+        "datetime": "2026-12-18T11:24:00Z",
+        "latitude": 51.0255,
+        "longitude": 4.4791,
+        "address": {
+          "country": "Belgium",
+          "country_code": "BE",
+          "locality": "Mechelen",
+          "street": "Bruul",
+          "house_number": "18",
+          "zip": "2800"
+        }
+      },
+      "trip_end": {
+        "datetime": "2026-12-18T11:36:00Z",
+        "latitude": 51.019,
+        "longitude": 4.488,
+        "address": {
+          "country": "Belgium",
+          "country_code": "BE",
+          "locality": "Mechelen",
+          "street": "Hanswijkstraat",
+          "house_number": null,
+          "zip": "2800"
+        }
+      },
+      "driver_ids": ["demo-driver-jan"]
+    },
+    {
+      "object_id": "demo-van-1",
+      "trip_type": "NONE",
+      "trip_duration": 780,
+      "mileage": 4100,
+      "trip_start": {
+        "datetime": "2026-12-18T12:02:00Z",
+        "latitude": 51.019,
+        "longitude": 4.488,
+        "address": {
+          "country": "Belgium",
+          "country_code": "BE",
+          "locality": "Mechelen",
+          "street": "Hanswijkstraat",
+          "house_number": null,
+          "zip": "2800"
+        }
+      },
+      "trip_end": {
+        "datetime": "2026-12-18T12:15:00Z",
+        "latitude": 51.0405,
+        "longitude": 4.462,
+        "address": {
+          "country": "Belgium",
+          "country_code": "BE",
+          "locality": "Mechelen",
+          "street": "Industrieweg",
+          "house_number": "1",
+          "zip": "2800"
+        }
+      },
+      "driver_ids": ["demo-driver-jan"]
+    },
+    {
+      "object_id": "demo-van-1",
+      "trip_type": "NONE",
+      "trip_duration": 1740,
+      "mileage": 16200,
+      "trip_start": {
+        "datetime": "2026-12-18T14:58:00Z",
+        "latitude": 51.0406,
+        "longitude": 4.4621,
+        "address": {
+          "country": "Belgium",
+          "country_code": "BE",
+          "locality": "Mechelen",
+          "street": "Industrieweg",
+          "house_number": "1",
+          "zip": "2800"
+        }
+      },
+      "trip_end": {
+        "datetime": "2026-12-18T15:27:00Z",
+        "latitude": 51.1312,
+        "longitude": 4.5701,
+        "address": {
+          "country": "Belgium",
+          "country_code": "BE",
+          "locality": "Lier",
+          "street": "Dorpsstraat",
+          "house_number": null,
+          "zip": "2500"
+        }
+      },
+      "driver_ids": ["demo-driver-jan"]
+    },
+    {
+      "object_id": "demo-van-2",
+      "trip_type": "NONE",
+      "trip_duration": 2100,
+      "mileage": 21500,
+      "trip_start": {
+        "datetime": "2026-12-18T06:45:00Z",
+        "latitude": 51.092,
+        "longitude": 4.38,
+        "address": {
+          "country": "Belgium",
+          "country_code": "BE",
+          "locality": "Boom",
+          "street": "Kerkstraat",
+          "house_number": null,
+          "zip": "2850"
+        }
+      },
+      "trip_end": {
+        "datetime": "2026-12-18T07:20:00Z",
+        "latitude": 51.028,
+        "longitude": 4.453,
+        "address": {
+          "country": "Belgium",
+          "country_code": "BE",
+          "locality": "Mechelen",
+          "street": "Westlaan",
+          "house_number": "40",
+          "zip": "2800"
+        }
+      },
+      "driver_ids": ["demo-driver-sofie"]
+    }
+  ],
+  "continuation_token": null
+}
