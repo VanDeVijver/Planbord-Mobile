@@ -11,7 +11,180 @@
     "previousDay": "Previous day",
     "nextDay": "Next day",
     "hoursMinutes": "{{hours}} h {{minutes}}",
-    "minutes": "{{count}} min"
+    "minutes": "{{count}} min",
+    "dateInvalid": "Use the format yyyy-mm-dd, for example 2027-01-04.",
+    "endBeforeStart": "The end date must be after the start date."
+  },
+  "tabs": {
+    "myDay": "My day",
+    "reports": "Reports",
+    "planning": "Planning",
+    "projects": "Projects",
+    "more": "More",
+    "settings": "Settings"
+  },
+  "login": {
+    "title": "Planbord",
+    "subtitle": "Planning and daily reports for your crew",
+    "email": "Email address",
+    "password": "Password",
+    "submit": "Sign in",
+    "noAccount": "No account? Ask the owner for an invitation.",
+    "errors": {
+      "emailRequired": "Enter your email address.",
+      "emailInvalid": "This is not a valid email address.",
+      "passwordRequired": "Enter your password.",
+      "wrongCredentials": "Email address or password is incorrect."
+    }
+  },
+  "myDay": {
+    "title": "My day",
+    "messageTitle": "Message from the planner",
+    "plannedToday": "Planned today",
+    "nothingPlanned": "Nothing planned for this day.",
+    "tasksTitle": "Site tasks · {{project}}",
+    "noTasks": "No tasks.",
+    "markDone": "Mark as done: {{task}}",
+    "markOpen": "Mark as open: {{task}}",
+    "reportTitle": "Daily report",
+    "fillReport": "Fill in daily report",
+    "viewReport": "View daily report",
+    "notLinked": "Your account is not linked to an employee yet. Ask the owner to set this up."
+  },
+  "report": {
+    "title": "Daily report",
+    "start": "Start",
+    "end": "End",
+    "pause": "Break (min)",
+    "workDone": "Work done",
+    "reason": "Reason",
+    "hoursOnSite": "Hours on this site",
+    "net": "Net: {{net}}",
+    "saveDraft": "Save draft",
+    "submit": "Submit",
+    "confirmSubmit": "Submit the report? It will be locked afterwards.",
+    "locked": "The report is locked. Ask the planner to release it if something needs to change.",
+    "releasedReason": "Released for correction: {{reason}}",
+    "statusFor": "Status for {{project}}",
+    "lineStatus": {
+      "GEWERKT": "Worked",
+      "NIET_GEWEEST": "Not there",
+      "GEANNULEERD": "Cancelled"
+    },
+    "errors": {
+      "timeInvalid": "Use the format hh:mm, for example 07:30.",
+      "endBeforeStart": "The end must be after the start.",
+      "pauseInvalid": "The break must be between 0 and 600 minutes.",
+      "descriptionRequired": "Describe the work done.",
+      "reasonRequired": "Give a reason.",
+      "hoursSplitMismatch": "The hours per site ({{split}}) must add up to your net working time ({{net}}).",
+      "alreadySubmitted": "This report has already been submitted.",
+      "statusRequired": "Choose a status.",
+      "pauseTooLong": "The break is longer than the workday.",
+      "hoursRequired": "Fill in the hours on this site, for example 4:30."
+    },
+    "saved": "Saved."
+  },
+  "status": {
+    "NOT_FILLED": "Not filled in",
+    "Concept": "Draft",
+    "Ingediend": "Submitted",
+    "Gesloten": "Closed",
+    "released": "Released for correction"
+  },
+  "reports": {
+    "title": "Daily reports",
+    "searchPlaceholder": "Search by employee or site",
+    "filterLabel": "Filter by status",
+    "filter": {
+      "all": "All",
+      "submitted": "Submitted {{count}}",
+      "open": "Open {{count}}",
+      "closed": "Closed {{count}}"
+    },
+    "summary": "{{submitted}} of {{total}} submitted",
+    "missing_one": "{{count}} missing",
+    "missing_other": "{{count}} missing",
+    "noHoursYet": "no hours yet",
+    "match": "Match {{percent}}%",
+    "noTrips": "No trips",
+    "empty": "No reports for this period.",
+    "noResults": "Nothing found for \"{{query}}\"."
+  },
+  "check": {
+    "title": "Check",
+    "subtitle": "{{employee}} · {{date}}",
+    "sitesDiffer_one": "{{count}} site differs",
+    "sitesDiffer_other": "{{count}} sites differ",
+    "allMatch": "Everything matches",
+    "scoreExplain": "{{percent}}% of the reported hours fall within the {{tolerance}} min tolerance.",
+    "workday": "Workday",
+    "perSite": "Per site",
+    "reported": "Reported",
+    "measured": "TrustTrack",
+    "difference": "Difference",
+    "startRule": "Start = arrival at the first site · break is not compared",
+    "vehicle": "Van {{plate}} · {{trips}} trips · {{km}} km",
+    "withinRadius": "within 150 m of the site address",
+    "geozone": "headquarters geozone",
+    "noTrustTrackData": "No TrustTrack data for this day.",
+    "approve": "Approve",
+    "release": "Release for correction",
+    "releaseShort": "Release",
+    "releaseReasonLabel": "Reason (optional)",
+    "confirmApprove": "Approve and close this report?",
+    "approved": "Report approved.",
+    "released": "Report released for correction.",
+    "sameAddress": "same street and town as the site",
+    "notCounted": "not counted (shorter than 10 min or no site)",
+    "startDiff": "Start {{start}} min difference · end {{end}} min difference",
+    "openSite": "Open site {{site}}",
+    "ok": "Within the tolerance"
+  },
+  "site": {
+    "name": "Name",
+    "address": "Address",
+    "period": "Period",
+    "projectLeader": "Project leader",
+    "openInMaps": "Open in Maps",
+    "visitsTitle": "Visits according to TrustTrack",
+    "plannedNotSeen": "Planned, not seen",
+    "noVisits": "No visits this week.",
+    "tasksTitle": "Site tasks · {{done}} of {{total}} done",
+    "active": "Active",
+    "recentlyFinished": "Recently finished",
+    "category": {
+      "1": "≤ 1 month",
+      "2": "≤ 3 months",
+      "3": "≤ 6 months",
+      "4": "≤ 12 months",
+      "5": "1 year+"
+    },
+    "title": "Site",
+    "plannedThisWeek": "Planned this week",
+    "nobodyPlanned": "Nobody planned this week."
+  },
+  "settings": {
+    "title": "Settings",
+    "display": "Display",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "language": "Language",
+    "checkSection": "TrustTrack check",
+    "tolerance": "Match tolerance",
+    "toleranceExplain": "A site is fine when the reported hours differ from TrustTrack by less than this.",
+    "admin": "Management",
+    "users": "Users",
+    "employees": "Employees and TrustTrack link",
+    "signedInAs": "Signed in as {{email}}",
+    "role": "Role: {{role}}",
+    "logout": "Sign out",
+    "roles": {
+      "EIGENAAR": "Owner",
+      "PLANNER": "Planner",
+      "MEDEWERKER": "Employee"
+    }
   },
   "errors": {
     "network": "No connection to the server. Check your internet and try again.",
@@ -22,5 +195,121 @@
     "notFound": "This item does not exist (anymore).",
     "trustTrack": "TrustTrack is unreachable: {{detail}}",
     "unknown": "Something went wrong. Try again."
+  },
+  "planning": {
+    "title": "Planning",
+    "weekOf": "Week of {{date}}",
+    "previousWeek": "Previous week",
+    "nextWeek": "Next week",
+    "absent": "Absent: {{reason}}",
+    "intervention": "intervention",
+    "approve": "Approve",
+    "remove": "Remove",
+    "removeFor": "Remove {{project}} for {{employee}}",
+    "add": "Add",
+    "addFor": "Add a site for {{employee}} on {{date}}"
+  },
+  "absences": {
+    "title": "Absences",
+    "new": "New absence",
+    "employee": "Employee",
+    "chooseEmployee": "Choose an employee.",
+    "from": "From",
+    "to": "Until",
+    "reason": "Reason",
+    "reasons": {
+      "Ziek": "Sick",
+      "Verlof": "Leave",
+      "Feestdag": "Public holiday"
+    },
+    "register": "Register",
+    "cleared": "This planning was cleared:",
+    "nothingCleared": "There was no planning in this period.",
+    "list": "Current and upcoming absences",
+    "empty": "No absences.",
+    "remove": "Remove"
+  },
+  "messages": {
+    "title": "Messages",
+    "extra": "Extra message",
+    "seen": "Read",
+    "notSeen": "Not read yet"
+  },
+  "bulk": {
+    "title": "Bulk planning",
+    "employees": "Employees",
+    "chooseEmployees": "Choose at least one employee.",
+    "project": "Project",
+    "chooseProject": "Choose a project.",
+    "weekend": "Also on Saturday and Sunday",
+    "submit": "Plan",
+    "created_one": "{{count}} day planned",
+    "created_other": "{{count}} days planned",
+    "skipped": "Skipped:"
+  },
+  "projects": {
+    "title": "Projects",
+    "form": "Project",
+    "searchPlaceholder": "Search by name or address",
+    "new": "New project",
+    "archived": "Archived",
+    "empty": "No projects.",
+    "edit": "Edit",
+    "editName": "Edit {{name}}",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "coordinatesExplain": "With coordinates the check recognises a stop within 150 m of the site. Without them, the address is compared.",
+    "start": "Start date",
+    "end": "End date",
+    "delete": "Delete project",
+    "confirmDelete": "Delete {{name}}? A project with history is archived instead.",
+    "archivedInstead": "This project has history and was archived instead of deleted.",
+    "newTask": "New task",
+    "addTask": "Add task",
+    "errors": {
+      "nameRequired": "Give the site a name.",
+      "bothCoordinates": "Fill in both coordinates, or neither.",
+      "latitude": "Latitude must be between -90 and 90.",
+      "longitude": "Longitude must be between -180 and 180.",
+      "leaderRequired": "Choose a project leader."
+    }
+  },
+  "calendar": {
+    "title": "Yearly calendar",
+    "empty": "No projects in this year."
+  },
+  "employees": {
+    "title": "Employees",
+    "form": "Employee",
+    "new": "New employee",
+    "empty": "No employees yet.",
+    "name": "Name",
+    "phone": "Phone",
+    "active": "Active",
+    "inactive": "Inactive",
+    "linked": "Linked to TrustTrack",
+    "notLinked": "Not linked to TrustTrack",
+    "linkExplain": "The driver (iButton) comes first; the own van is used when no driver is recognised.",
+    "driver": "TrustTrack driver",
+    "vehicle": "Own van",
+    "none": "None",
+    "delete": "Delete employee",
+    "confirmDelete": "Delete {{name}}?",
+    "errors": {
+      "nameRequired": "Enter a name."
+    }
+  },
+  "users": {
+    "new": "New user",
+    "passwordRules": "At least 8 characters, with an upper-case letter, a lower-case letter and a digit.",
+    "role": "Role",
+    "employee": "Linked employee",
+    "create": "Create user",
+    "delete": "Delete user",
+    "confirmDelete": "Delete {{email}}? This person can no longer sign in.",
+    "errors": {
+      "passwordShort": "The password must be at least 8 characters long.",
+      "employeeRequired": "An employee account must be linked to an employee."
+    }
   }
 }

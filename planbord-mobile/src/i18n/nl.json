@@ -11,7 +11,180 @@
     "previousDay": "Vorige dag",
     "nextDay": "Volgende dag",
     "hoursMinutes": "{{hours}} u {{minutes}}",
-    "minutes": "{{count}} min"
+    "minutes": "{{count}} min",
+    "dateInvalid": "Gebruik het formaat jjjj-mm-dd, bijvoorbeeld 2027-01-04.",
+    "endBeforeStart": "De einddatum moet na de begindatum liggen."
+  },
+  "tabs": {
+    "myDay": "Mijn dag",
+    "reports": "Rapporten",
+    "planning": "Planning",
+    "projects": "Projecten",
+    "more": "Meer",
+    "settings": "Instellingen"
+  },
+  "login": {
+    "title": "Planbord",
+    "subtitle": "Planning en dagrapporten voor je ploeg",
+    "email": "E-mailadres",
+    "password": "Wachtwoord",
+    "submit": "Aanmelden",
+    "noAccount": "Geen account? Vraag de zaakvoerder om een uitnodiging.",
+    "errors": {
+      "emailRequired": "Vul je e-mailadres in.",
+      "emailInvalid": "Dit is geen geldig e-mailadres.",
+      "passwordRequired": "Vul je wachtwoord in.",
+      "wrongCredentials": "E-mailadres of wachtwoord is onjuist."
+    }
+  },
+  "myDay": {
+    "title": "Mijn dag",
+    "messageTitle": "Bericht van de planner",
+    "plannedToday": "Vandaag gepland",
+    "nothingPlanned": "Niets gepland voor deze dag.",
+    "tasksTitle": "Werftaken · {{project}}",
+    "noTasks": "Geen taken.",
+    "markDone": "Markeer als klaar: {{task}}",
+    "markOpen": "Markeer als open: {{task}}",
+    "reportTitle": "Dagrapport",
+    "fillReport": "Dagrapport invullen",
+    "viewReport": "Dagrapport bekijken",
+    "notLinked": "Je account is nog niet gekoppeld aan een medewerker. Vraag de zaakvoerder om dit in te stellen."
+  },
+  "report": {
+    "title": "Dagrapport",
+    "start": "Begin",
+    "end": "Einde",
+    "pause": "Pauze (min)",
+    "workDone": "Uitgevoerd werk",
+    "reason": "Reden",
+    "hoursOnSite": "Uren op deze werf",
+    "net": "Netto: {{net}}",
+    "saveDraft": "Concept bewaren",
+    "submit": "Indienen",
+    "confirmSubmit": "Rapport indienen? Daarna is het vergrendeld.",
+    "locked": "Het rapport is vergrendeld. Vraag de planner om het vrij te geven als er iets moet worden aangepast.",
+    "releasedReason": "Vrijgegeven voor correctie: {{reason}}",
+    "statusFor": "Status voor {{project}}",
+    "lineStatus": {
+      "GEWERKT": "Gewerkt",
+      "NIET_GEWEEST": "Niet geweest",
+      "GEANNULEERD": "Geannuleerd"
+    },
+    "errors": {
+      "timeInvalid": "Gebruik het formaat uu:mm, bijvoorbeeld 07:30.",
+      "endBeforeStart": "Het einde moet na het begin liggen.",
+      "pauseInvalid": "De pauze moet tussen 0 en 600 minuten liggen.",
+      "descriptionRequired": "Beschrijf het uitgevoerde werk.",
+      "reasonRequired": "Geef een reden op.",
+      "hoursSplitMismatch": "De uren per werf ({{split}}) moeten samen gelijk zijn aan je netto werktijd ({{net}}).",
+      "alreadySubmitted": "Dit rapport is al ingediend.",
+      "statusRequired": "Kies een status.",
+      "pauseTooLong": "De pauze is langer dan de werkdag.",
+      "hoursRequired": "Vul de uren op deze werf in, bijvoorbeeld 4:30."
+    },
+    "saved": "Bewaard."
+  },
+  "status": {
+    "NOT_FILLED": "Niet ingevuld",
+    "Concept": "Concept",
+    "Ingediend": "Ingediend",
+    "Gesloten": "Gesloten",
+    "released": "Vrijgegeven voor correctie"
+  },
+  "reports": {
+    "title": "Dagrapporten",
+    "searchPlaceholder": "Zoek op medewerker of werf",
+    "filterLabel": "Filter op status",
+    "filter": {
+      "all": "Alle",
+      "submitted": "Ingediend {{count}}",
+      "open": "Open {{count}}",
+      "closed": "Gesloten {{count}}"
+    },
+    "summary": "{{submitted}} van {{total}} ingediend",
+    "missing_one": "{{count}} ontbreekt",
+    "missing_other": "{{count}} ontbreken",
+    "noHoursYet": "nog geen uren",
+    "match": "Match {{percent}}%",
+    "noTrips": "Geen ritten",
+    "empty": "Geen rapporten voor deze periode.",
+    "noResults": "Niets gevonden voor \"{{query}}\"."
+  },
+  "check": {
+    "title": "Controle",
+    "subtitle": "{{employee}} · {{date}}",
+    "sitesDiffer_one": "{{count}} werf wijkt af",
+    "sitesDiffer_other": "{{count}} werven wijken af",
+    "allMatch": "Alles klopt",
+    "scoreExplain": "{{percent}}% van de gemelde uren valt binnen de tolerantie van {{tolerance}} min.",
+    "workday": "Werkdag",
+    "perSite": "Per werf",
+    "reported": "Gemeld",
+    "measured": "TrustTrack",
+    "difference": "Verschil",
+    "startRule": "Begin = aankomst op de eerste werf · pauze wordt niet vergeleken",
+    "vehicle": "Bestelwagen {{plate}} · {{trips}} ritten · {{km}} km",
+    "withinRadius": "binnen 150 m van het werfadres",
+    "geozone": "geozone hoofdkantoor",
+    "noTrustTrackData": "Geen TrustTrack-gegevens voor deze dag.",
+    "approve": "Goedkeuren",
+    "release": "Vrijgeven voor correctie",
+    "releaseShort": "Vrijgeven",
+    "releaseReasonLabel": "Reden (optioneel)",
+    "confirmApprove": "Dit rapport goedkeuren en sluiten?",
+    "approved": "Rapport goedgekeurd.",
+    "released": "Rapport vrijgegeven voor correctie.",
+    "sameAddress": "zelfde straat en gemeente als de werf",
+    "notCounted": "telt niet mee (korter dan 10 min of geen werf)",
+    "startDiff": "Begin {{start}} min verschil · einde {{end}} min verschil",
+    "openSite": "Open werf {{site}}",
+    "ok": "Binnen de tolerantie"
+  },
+  "site": {
+    "name": "Naam",
+    "address": "Adres",
+    "period": "Periode",
+    "projectLeader": "Projectleider",
+    "openInMaps": "Open in Kaarten",
+    "visitsTitle": "Bezoeken volgens TrustTrack",
+    "plannedNotSeen": "Gepland, niet gezien",
+    "noVisits": "Geen bezoeken deze week.",
+    "tasksTitle": "Werftaken · {{done}} van {{total}} klaar",
+    "active": "Actief",
+    "recentlyFinished": "Recent afgerond",
+    "category": {
+      "1": "≤ 1 maand",
+      "2": "≤ 3 maanden",
+      "3": "≤ 6 maanden",
+      "4": "≤ 12 maanden",
+      "5": "1 jaar+"
+    },
+    "title": "Werf",
+    "plannedThisWeek": "Gepland deze week",
+    "nobodyPlanned": "Niemand gepland deze week."
+  },
+  "settings": {
+    "title": "Instellingen",
+    "display": "Weergave",
+    "theme": "Thema",
+    "light": "Licht",
+    "dark": "Donker",
+    "language": "Taal",
+    "checkSection": "Controle met TrustTrack",
+    "tolerance": "Matchtolerantie",
+    "toleranceExplain": "Een werf is in orde als de gemelde uren minder dan dit afwijken van TrustTrack.",
+    "admin": "Beheer",
+    "users": "Gebruikers",
+    "employees": "Medewerkers en TrustTrack-koppeling",
+    "signedInAs": "Aangemeld als {{email}}",
+    "role": "Rol: {{role}}",
+    "logout": "Afmelden",
+    "roles": {
+      "EIGENAAR": "Eigenaar",
+      "PLANNER": "Planner",
+      "MEDEWERKER": "Medewerker"
+    }
   },
   "errors": {
     "network": "Geen verbinding met de server. Controleer je internet en probeer opnieuw.",
@@ -22,5 +195,121 @@
     "notFound": "Dit item bestaat niet (meer).",
     "trustTrack": "TrustTrack is niet bereikbaar: {{detail}}",
     "unknown": "Er ging iets mis. Probeer opnieuw."
+  },
+  "planning": {
+    "title": "Planning",
+    "weekOf": "Week van {{date}}",
+    "previousWeek": "Vorige week",
+    "nextWeek": "Volgende week",
+    "absent": "Afwezig: {{reason}}",
+    "intervention": "interventie",
+    "approve": "Goedkeuren",
+    "remove": "Verwijderen",
+    "removeFor": "{{project}} verwijderen bij {{employee}}",
+    "add": "Toevoegen",
+    "addFor": "Werf toevoegen voor {{employee}} op {{date}}"
+  },
+  "absences": {
+    "title": "Afwezigheden",
+    "new": "Nieuwe afwezigheid",
+    "employee": "Medewerker",
+    "chooseEmployee": "Kies een medewerker.",
+    "from": "Van",
+    "to": "Tot en met",
+    "reason": "Reden",
+    "reasons": {
+      "Ziek": "Ziek",
+      "Verlof": "Verlof",
+      "Feestdag": "Feestdag"
+    },
+    "register": "Registreren",
+    "cleared": "Deze planning is gewist:",
+    "nothingCleared": "Er was geen planning in deze periode.",
+    "list": "Huidige en komende afwezigheden",
+    "empty": "Geen afwezigheden.",
+    "remove": "Verwijderen"
+  },
+  "messages": {
+    "title": "Berichten",
+    "extra": "Extra bericht",
+    "seen": "Gelezen",
+    "notSeen": "Nog niet gelezen"
+  },
+  "bulk": {
+    "title": "Bulk plannen",
+    "employees": "Medewerkers",
+    "chooseEmployees": "Kies minstens één medewerker.",
+    "project": "Project",
+    "chooseProject": "Kies een project.",
+    "weekend": "Ook op zaterdag en zondag",
+    "submit": "Plannen",
+    "created_one": "{{count}} dag gepland",
+    "created_other": "{{count}} dagen gepland",
+    "skipped": "Overgeslagen:"
+  },
+  "projects": {
+    "title": "Projecten",
+    "form": "Project",
+    "searchPlaceholder": "Zoek op naam of adres",
+    "new": "Nieuw project",
+    "archived": "Gearchiveerd",
+    "empty": "Geen projecten.",
+    "edit": "Bewerken",
+    "editName": "{{name}} bewerken",
+    "latitude": "Breedtegraad",
+    "longitude": "Lengtegraad",
+    "coordinatesExplain": "Met coördinaten herkent de controle een stop binnen 150 m van de werf. Zonder coördinaten wordt het adres vergeleken.",
+    "start": "Startdatum",
+    "end": "Einddatum",
+    "delete": "Project verwijderen",
+    "confirmDelete": "{{name}} verwijderen? Een project met historiek wordt gearchiveerd.",
+    "archivedInstead": "Dit project heeft historiek en is gearchiveerd in plaats van verwijderd.",
+    "newTask": "Nieuwe taak",
+    "addTask": "Taak toevoegen",
+    "errors": {
+      "nameRequired": "Geef de werf een naam.",
+      "bothCoordinates": "Vul beide coördinaten in, of geen van beide.",
+      "latitude": "De breedtegraad moet tussen -90 en 90 liggen.",
+      "longitude": "De lengtegraad moet tussen -180 en 180 liggen.",
+      "leaderRequired": "Kies een projectleider."
+    }
+  },
+  "calendar": {
+    "title": "Jaarkalender",
+    "empty": "Geen projecten in dit jaar."
+  },
+  "employees": {
+    "title": "Medewerkers",
+    "form": "Medewerker",
+    "new": "Nieuwe medewerker",
+    "empty": "Nog geen medewerkers.",
+    "name": "Naam",
+    "phone": "Telefoon",
+    "active": "Actief",
+    "inactive": "Inactief",
+    "linked": "Gekoppeld aan TrustTrack",
+    "notLinked": "Niet gekoppeld aan TrustTrack",
+    "linkExplain": "De bestuurder (iButton) is de eerste keuze; de eigen bestelwagen wordt gebruikt als er geen bestuurder herkend is.",
+    "driver": "TrustTrack-bestuurder",
+    "vehicle": "Eigen bestelwagen",
+    "none": "Geen",
+    "delete": "Medewerker verwijderen",
+    "confirmDelete": "{{name}} verwijderen?",
+    "errors": {
+      "nameRequired": "Geef een naam."
+    }
+  },
+  "users": {
+    "new": "Nieuwe gebruiker",
+    "passwordRules": "Minstens 8 tekens, met een hoofdletter, een kleine letter en een cijfer.",
+    "role": "Rol",
+    "employee": "Gekoppelde medewerker",
+    "create": "Gebruiker aanmaken",
+    "delete": "Gebruiker verwijderen",
+    "confirmDelete": "{{email}} verwijderen? Deze persoon kan dan niet meer aanmelden.",
+    "errors": {
+      "passwordShort": "Het wachtwoord moet minstens 8 tekens lang zijn.",
+      "employeeRequired": "Een medewerker-account moet aan een medewerker gekoppeld zijn."
+    }
   }
 }
